@@ -307,6 +307,23 @@ async function openDevice(id){
     info.textContent='Device ID: '+selected;
   }
 }
+async function loadDetail(){
+  if(!selected)return loadDevices();
+  try{
+    const r=await api('/api/admin/devices/'+encodeURIComponent(selected));
+    const d=r.device;
+    const info=document.getElementById('deviceOptionsInfo');
+    if(info){
+      info.innerHTML='<b>'+esc(d.deviceName||d.model||'Unknown tablet')+'</b> · '+(d.online?'Online':'Offline')+
+        '<br>Model '+esc(d.model||'—')+' · Android '+esc(d.androidVersion||'—')+
+        ' · App v'+esc(d.appVersion||'—')+'<br>Last seen '+esc(formatDate(d.lastSeen));
+    }
+    await loadDevices();
+  }catch(e){
+    const info=document.getElementById('deviceOptionsInfo');
+    if(info)info.textContent='Unable to refresh device: '+e.message;
+  }
+}
 function closeDeviceOptions(){
   const modal=document.getElementById('deviceOptionsModal');
   modal.classList.remove('open');
