@@ -475,6 +475,8 @@ app.get(
                     ).length
             }
         });
+    }
+);
 
 /*
  * Admin: configure and send an APK update.
@@ -580,9 +582,6 @@ app.post("/api/admin/update/send", requireAdmin, (req, res) => {
 
     res.json({ success: true, update: latestUpdate, results });
 });
-
-    }
-);
 
 /*
  * Admin: send a command to a device.
